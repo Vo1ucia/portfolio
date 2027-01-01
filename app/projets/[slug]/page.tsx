@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projets } from "@/data/profil";
+import { chemin } from "../../chemin";
 import { Logo } from "../../icones";
 import { Liens } from "../../liens";
 
@@ -31,7 +32,7 @@ export default async function PageProjet({ params }: Props) {
         {projet.technos.map((t) => <li key={t}><Logo nom={t} />{t}</li>)}
       </ul>
       <div className="liens"><Liens projet={projet} /></div>
-      <img src={projet.image} alt={`Aperçu de ${projet.nom}`} />
+      <img src={chemin(projet.image)} alt={`Aperçu de ${projet.nom}`} />
 
       {projet.contexte && (<><h2>Contexte</h2><p>{projet.contexte}</p></>)}
       {projet.choix.length > 0 && (

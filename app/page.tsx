@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { competences, profil, projets } from "@/data/profil";
+import { chemin } from "./chemin";
 import { Icone, Logo } from "./icones";
 import { Reseaux } from "./liens";
 
@@ -15,7 +16,7 @@ export default function Accueil() {
         </div>
         <div className="collage" aria-hidden="true">
           <div className="ciel" />
-          <img src="/ombres.jpg" alt="" />
+          <img src={chemin("/ombres.jpg")} alt="" />
         </div>
       </section>
 
@@ -24,7 +25,7 @@ export default function Accueil() {
         <div className="grille">
           {projets.map((p) => (
             <article key={p.slug} className="carte">
-              <img src={p.image} alt="" />
+              <img src={chemin(p.image)} alt="" />
               <div className="corps">
                 <h3>{p.nom}</h3>
                 <p>{p.resume}</p>
@@ -45,7 +46,7 @@ export default function Accueil() {
       <section id="apropos">
         <h2 className="titre-section">À propos</h2>
         <p className="texte">{profil.apropos}</p>
-        {profil.cv && <a className="bouton" href={profil.cv}>Voir mon CV</a>}
+        {profil.cv && <a className="bouton" href={chemin(profil.cv)}>Voir mon CV</a>}
       </section>
 
       <section id="competences">

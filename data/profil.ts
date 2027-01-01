@@ -11,7 +11,7 @@ export const profil = {
   email: "sandra.ly.pro@gmail.com",
   github: "https://github.com/Vo1ucia",
   linkedin: "https://www.linkedin.com/in/sandra-ly",
-  cv: "/CV_Sandra_Ly.pdf",
+  cv: "", // PDF placé dans public/, ex. "/cv.pdf"
 };
 
 export const competences = [
