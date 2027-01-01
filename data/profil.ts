@@ -4,14 +4,14 @@ export const profil = {
   nom: "Sandra Ly",
   prenom: "Sandra",
   titre: "Développeuse Full Stack",
-  accroche: "Je développe des projets web modernes avec Angular, Java et bien d'autres technologies.",
+  accroche: "Je développe des applications web avec Vue, Angular, FastAPI et Spring Boot.",
   apropos:
-    "Développeuse junior, je travaille aussi bien sur l'interface que sur l'API. Je recherche un poste de développeuse full stack, et je reste ouverte aux postes front-end ou back-end.",
+    "Diplômée d'un Master MIAGE à l'Université de Bordeaux, j'ai développé chez ThinkDeep AI une plateforme Vue 3 et FastAPI utilisée par environ 3 000 utilisateurs, avec intégration de modèles d'IA. Auparavant, j'ai automatisé des traitements en Python chez ArianeGroup et TreeFrog Therapeutics. Je recherche un poste de développeuse full stack et je suis ouverte à la mobilité géographique.",
   // Laissez une valeur vide ("") tant que le lien n'existe pas.
-  email: "",
-  github: "",
-  linkedin: "",
-  cv: "", // PDF placé dans public/, ex. "/cv.pdf"
+  email: "sandra.ly.pro@gmail.com",
+  github: "https://github.com/Vo1ucia",
+  linkedin: "https://www.linkedin.com/in/sandra-ly",
+  cv: "/CV_Sandra_Ly.pdf",
 };
 
 export const competences = [
@@ -40,26 +40,31 @@ const aCompleter = { demo: "", git: "", contexte: "", choix: [], appris: "" };
 export const projets: Projet[] = [
   {
     ...aCompleter,
-    slug: "dreamscape",
-    nom: "Dreamscape",
-    resume: "Une application pour organiser ses rêves et ses objectifs.",
-    technos: ["Angular", "Java", "Spring Boot"],
-    image: "/dreamscape.jpg",
+    slug: "gestionnaire-abonnements",
+    nom: "Gestionnaire d'abonnements",
+    resume: "Un site de gestion d'abonnements avec authentification sécurisée.",
+    technos: ["Angular", "Java", "Spring Boot", "PostgreSQL"],
+    image: "/dreamscape.jpg", // image provisoire
+    contexte: "Développement d'un site de gestion d'abonnements, de l'interface utilisateur à la base de données.",
+    choix: [
+      { techno: "Front-end", raison: "Angular 17." },
+      { techno: "Back-end", raison: "API REST en Java 17 avec Spring Boot." },
+      { techno: "Authentification", raison: "JWT et gestion des tokens." },
+      { techno: "Données", raison: "PostgreSQL." },
+    ],
   },
   {
     ...aCompleter,
-    slug: "cafe-pixel",
-    nom: "Café Pixel",
-    resume: "Un site vitrine pour un café fictif au style minimaliste.",
-    technos: ["React", "Tailwind CSS"],
-    image: "/cafe-pixel.jpg",
-  },
-  {
-    ...aCompleter,
-    slug: "valorant-stats",
-    nom: "Valorant Stats",
-    resume: "Un tableau de bord pour suivre ses performances sur Valorant.",
-    technos: ["Next.js", "PostgreSQL"],
-    image: "/valorant-stats.jpg",
+    slug: "simulation-parcoursup",
+    nom: "Simulation Parcoursup",
+    resume: "Une plateforme web qui simule l'orientation post-bac.",
+    technos: ["Nuxt 3", "Python"],
+    image: "/valorant-stats.jpg", // image provisoire
+    contexte: "Développement d'un site simulant une plateforme d'orientation post-bac.",
+    choix: [
+      { techno: "Front-end", raison: "Nuxt 3, avec des filtres dynamiques." },
+      { techno: "Back-end", raison: "Python." },
+      { techno: "Fonctionnalités", raison: "Authentification et communication entre le front et le back." },
+    ],
   },
 ];
