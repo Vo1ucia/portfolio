@@ -2,13 +2,16 @@
 
 export const profil = {
   nom: "Sandra Ly",
-  titre: "Développeuse full stack junior",
-  accroche:
-    "Je conçois des applications web, de l'interface à l'API. Je recherche un poste de développeuse full stack, et je reste ouverte aux postes front-end ou back-end.",
-  // Laissez une valeur vide ("") pour masquer le lien correspondant.
+  prenom: "Sandra",
+  titre: "Développeuse Full Stack",
+  accroche: "Je développe des projets web modernes avec Angular, Java et bien d'autres technologies.",
+  apropos:
+    "Développeuse junior, je travaille aussi bien sur l'interface que sur l'API. Je recherche un poste de développeuse full stack, et je reste ouverte aux postes front-end ou back-end.",
+  // Laissez une valeur vide ("") tant que le lien n'existe pas.
   email: "",
   github: "",
   linkedin: "",
+  cv: "", // PDF placé dans public/, ex. "/cv.pdf"
 };
 
 export const competences = [
@@ -19,10 +22,11 @@ export const competences = [
 ];
 
 export type Projet = {
-  slug: string; // utilisé dans l'adresse : /projets/mon-projet
+  slug: string;
   nom: string;
   resume: string;
   technos: string[];
+  image: string;
   demo: string;
   git: string;
   contexte: string;
@@ -30,19 +34,32 @@ export type Projet = {
   appris: string;
 };
 
-// EXEMPLES À REMPLACER par vos vrais projets.
-export const projets: Projet[] = [1, 2, 3].map((n) => ({
-  slug: `projet-${n}`,
-  nom: `Projet ${n} (à compléter)`,
-  resume: "En une phrase : à quoi sert l'application et pour qui.",
-  technos: ["Techno 1", "Techno 2", "Techno 3"],
-  demo: "",
-  git: "",
-  contexte: "Le besoin de départ, votre rôle, seule ou en équipe, la durée.",
-  choix: [
-    { techno: "Front-end", raison: "Pourquoi ce framework plutôt qu'un autre." },
-    { techno: "Back-end", raison: "Pourquoi cette technologie pour l'API." },
-    { techno: "Base de données", raison: "Pourquoi ce modèle de données." },
-  ],
-  appris: "La principale difficulté, comment vous l'avez résolue et ce que vous feriez autrement.",
-}));
+// À compléter pour chaque projet. Une section laissée vide n'est pas affichée.
+const aCompleter = { demo: "", git: "", contexte: "", choix: [], appris: "" };
+
+export const projets: Projet[] = [
+  {
+    ...aCompleter,
+    slug: "dreamscape",
+    nom: "Dreamscape",
+    resume: "Une application pour organiser ses rêves et ses objectifs.",
+    technos: ["Angular", "Java", "Spring Boot"],
+    image: "/dreamscape.jpg",
+  },
+  {
+    ...aCompleter,
+    slug: "cafe-pixel",
+    nom: "Café Pixel",
+    resume: "Un site vitrine pour un café fictif au style minimaliste.",
+    technos: ["React", "Tailwind CSS"],
+    image: "/cafe-pixel.jpg",
+  },
+  {
+    ...aCompleter,
+    slug: "valorant-stats",
+    nom: "Valorant Stats",
+    resume: "Un tableau de bord pour suivre ses performances sur Valorant.",
+    technos: ["Next.js", "PostgreSQL"],
+    image: "/valorant-stats.jpg",
+  },
+];

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projets } from "@/data/profil";
+import { Logo } from "../../icones";
 import { Liens } from "../../liens";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,25 +26,25 @@ export default async function PageProjet({ params }: Props) {
     <article className="detail">
       <Link href="/#projets">← Tous les projets</Link>
       <h1>{projet.nom}</h1>
-      <p className="accroche">{projet.resume}</p>
+      <p className="texte">{projet.resume}</p>
       <ul className="puces">
-        {projet.technos.map((t) => <li key={t}>{t}</li>)}
+        {projet.technos.map((t) => <li key={t}><Logo nom={t} />{t}</li>)}
       </ul>
       <div className="liens"><Liens projet={projet} /></div>
+      <img src={projet.image} alt={`Aperçu de ${projet.nom}`} />
 
-      <h2>Contexte</h2>
-      <p>{projet.contexte}</p>
-      <h2>Choix techniques</h2>
-      <dl>
-        {projet.choix.map((c) => (
-          <div key={c.techno}>
-            <dt>{c.techno}</dt>
-            <dd>{c.raison}</dd>
-          </div>
-        ))}
-      </dl>
-      <h2>Ce que j&apos;ai appris</h2>
-      <p>{projet.appris}</p>
+      {projet.contexte && (<><h2>Contexte</h2><p>{projet.contexte}</p></>)}
+      {projet.choix.length > 0 && (
+        <>
+          <h2>Choix techniques</h2>
+          <dl>
+            {projet.choix.map((c) => (
+              <div key={c.techno}><dt>{c.techno}</dt><dd>{c.raison}</dd></div>
+            ))}
+          </dl>
+        </>
+      )}
+      {projet.appris && (<><h2>Ce que j&apos;ai appris</h2><p>{projet.appris}</p></>)}
     </article>
   );
 }
